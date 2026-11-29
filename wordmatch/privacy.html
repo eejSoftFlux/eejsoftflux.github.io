@@ -37,7 +37,7 @@
   <header>
     <p class="eyebrow">eejsoftflux</p>
     <h1>Word Match: Tile Puzzle – Privacy Policy</h1>
-    <p class="meta"><strong>Effective date:</strong> <time datetime="2026-11-28">November 28, 2026</time><br>
+    <p class="meta"><strong>Effective date:</strong> <time datetime="2026-11-29">November 29, 2026</time><br>
       <strong>Platform:</strong> Android / Google Play<br>
       <strong>Package:</strong> <code>com.eejsoftflux.wordmatch</code></p>
   </header>
@@ -57,7 +57,7 @@
     <h2>1. Information handled by the App</h2>
     <p>The App processes information needed to run the game, save your choices, deliver rewards, and recognize purchases. This includes:</p>
     <ul>
-      <li>Current and completed levels, best score, daily play and completion history, and tutorial or review-prompt status.</li>
+      <li>Current and completed levels, locally stored score records, level-completion dates and daily completion counts, and tutorial or review-prompt status.</li>
       <li>Your selected age band (6–12, 13–17, or 18 and older), stored locally to apply age-related protection settings.</li>
       <li>Coin balance, Undo and Shuffle item counts, sound and grayscale preferences, and the ad-removal entitlement.</li>
       <li>Purchase receipts and transaction information supplied through Google Play and Unity IAP. A hash of each fulfilled purchase token is kept locally to help prevent duplicate rewards.</li>
@@ -82,17 +82,18 @@
 
   <section id="consent">
     <h2>3. Privacy consent and Privacy options</h2>
-    <p>The App waits for an age-band selection before starting its UMP flow, Mobile Ads initialization, ad requests, and Unity IAP initialization. Google's User Messaging Platform (UMP) updates consent information after that selection. For both ages 6–12 and 13–17, the App sets UMP's <code>TagForUnderAgeOfConsent</code> to <code>true</code>, conservatively suppressing consent solicitation for all under-18 users rather than assuming they meet their country's consent age. For adults it is <code>false</code>, and UMP presents applicable regional consent messages when required. This UMP flag is separate from Mobile Ads' Child or Teen setting. Advertising requests are allowed only when UMP reports that ads may be requested. Google may use stored consent choices and information needed to determine and apply the appropriate privacy message.</p>
+    <p>The App waits for an age-band selection before starting its UMP flow, Mobile Ads initialization, and ad requests. Unity IAP initialization, purchases, and purchase restoration are available only to users who select ages 18 and older. Google's User Messaging Platform (UMP) updates consent information after that selection. For both ages 6–12 and 13–17, the App sets UMP's <code>TagForUnderAgeOfConsent</code> to <code>true</code>, conservatively suppressing consent solicitation for all under-18 users rather than assuming they meet their country's consent age. For adults it is <code>false</code>, and UMP presents applicable regional consent messages when required. This UMP flag is separate from Mobile Ads' Child or Teen setting. Advertising requests are allowed only when UMP reports that ads may be requested. Google may use stored consent choices and information needed to determine and apply the appropriate privacy message.</p>
     <p>When UMP requires a privacy-options entry point, a <strong>Privacy options</strong> button appears in the App's <strong>Settings</strong> panel. It opens Google's form so that you can review or change available choices. This button may not appear in every region or consent state.</p>
     <p>These controls apply to Google's advertising consent flow. They are not a universal opt-out from Google Play purchase processing or Unity IAP service data. See <a href="https://developers.google.com/admob/unity/privacy">Google's UMP guidance</a>. Age selection and UMP are not identity verification or verifiable parental consent, and do not replace any parental authorization required by applicable law.</p>
   </section>
 
   <section id="purchases">
     <h2>4. Google Play purchases and Unity IAP</h2>
-    <p>The App uses Unity In-App Purchasing (IAP) 5.5.1 with Google Play for coin packages and Remove Ads. Google Play handles checkout and your payment method. <strong>eejsoftflux does not collect or store your payment-card number, bank-account number, or Google account password in the App.</strong></p>
+    <p>The App uses Unity In-App Purchasing (IAP) 5.5.1 with Google Play for coin packages and Remove Ads for users ages 18 and older. Users ages 6–12 and 13–17 can play for free but cannot buy paid coin packages or make a new Remove Ads purchase. Their existing coin balance and free gameplay features, including optional rewarded ads, remain available. Google Play handles checkout and your payment method. <strong>eejsoftflux does not collect or store your payment-card number, bank-account number, or Google account password in the App.</strong></p>
     <p>The App receives purchase status, product identifiers, receipts, and transaction tokens to validate purchases, deliver content, avoid duplicate grants, and restore eligible purchases. Receipt-signature checks and the App's fulfillment record are local; they do not eliminate Google Play or Unity SDK communications.</p>
     <p>Unity IAP 5.4 and later can process purchase and transaction details, device/application and session identifiers, technical information such as device model, operating system and locale, and country inferred from requests' IP addresses. These support the IAP service, transaction deduplication, and revenue reporting. Unity's SDK can transmit this information to Unity even without a separately integrated Unity Analytics SDK. See <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">Unity IAP privacy information</a>.</p>
-    <p>Product prices and currency are supplied by Google Play, not inferred from the selected age band. Remove Ads can be restored from eligible Google Play purchases using the same Play account. Already consumed coin purchases and local coin balances are not guaranteed to be recoverable after data deletion or reinstallation.</p>
+    <p>Product prices and currency are supplied by Google Play, not inferred from the selected age band. Users ages 18 and older can open Settings → Restore Purchases to access the Purchase history popup, then select RESTORE to query their current Google Play account and restore eligible Remove Ads purchases after receipt verification. Already consumed coin purchases and local coin balances are not guaranteed to be recoverable after data deletion or reinstallation.</p>
+    <p>For users ages 6–17, an existing Remove Ads entitlement remains active while its local purchase record is intact. If that record is lost after clearing app data or reinstalling, purchase restoration is not supported for these users in the current implementation because Unity IAP is not initialized for them. No parental-consent or alternative restoration procedure is provided.</p>
   </section>
 
   <section id="local-storage">
@@ -117,7 +118,7 @@
   <section id="deletion">
     <h2>7. Retention, deletion, and resets</h2>
     <p>Local game data remains in the App's storage until it is overwritten or removed. To remove it from the current installation, use Android's app settings for Word Match: Tile Puzzle and choose <strong>Clear storage</strong> or <strong>Clear data</strong>. Uninstalling ordinarily removes app-local data, but Android/device backup and restore settings can affect whether earlier data returns.</p>
-    <p>The in-game progress-reset function resets level progress only. It is <strong>not</strong> a complete deletion of coins, items, purchase records, settings, or information held by third-party providers.</p>
+    <p>The developer-only progress-reset function resets level progress only and is not available to ordinary players. It is <strong>not</strong> a complete deletion of coins, items, purchase records, settings, or information held by third-party providers.</p>
     <p>Clearing local data does not delete Google Play transactions or records held by Google or Unity. Their retention and deletion rules apply independently. Unity retains transaction information as needed for service operation, deduplication, and reporting. Use the providers' privacy contacts and account controls for their records.</p>
     <p>We cannot remotely erase game data that exists only on your device. If you contact us about privacy, we receive your email address and the information you choose to include. We use that correspondence to respond and handle the request, and retain it as needed for that purpose or applicable obligations. Do not send payment-card details or account passwords.</p>
   </section>
@@ -125,7 +126,7 @@
   <section id="children">
     <h2>8. Children and age-related privacy</h2>
     <p>The App is intended for ages 6 and older, including children, teens, and adults; it is not intended for children under 6. On first use, a neutral screen asks you to choose 6–12 years, 13–17 years, or 18 years or older, without a preselected answer or rewards for choosing an older group. It does not ask for a name or date of birth. The age band is saved in local PlayerPrefs and reused on later launches. The corresponding age-treatment signals are provided to advertising and consent SDKs; local storage does not mean those signals remain only on the device.</p>
-    <p>Settings → Age group allows changes only toward a younger, more protective band: adults may select either younger band, teens may select ages 6–12, and children cannot select an older band. After a change, advertising is stopped for the session and the App must restart to apply the new setting. The App does not automatically advance the saved age band as a user gets older. Contact us if you need help with an incorrect selection; the App does not offer an immediate upgrade to a less protective band.</p>
+    <p>Settings → Age group allows changes only toward a younger, more protective band: adults may select either younger band, teens may select ages 6–12, and children cannot select an older band. If a purchase, pending order, or purchase reconciliation is still being processed, saving an age-group change is postponed until that work finishes. After a change, advertising is stopped for the session and the App must restart to apply the new setting. The App does not automatically advance the saved age band as a user gets older. Contact us if you need help with an incorrect selection; the App does not offer an immediate upgrade to a less protective band.</p>
     <p>Parents or guardians may contact <strong class="email">eejsoftflux@gmail.com</strong> to ask about a child's information, request access or deletion, or report a privacy concern. Please identify the App and describe the request without sending a child's full birth date, identity documents, payment-card details, or passwords. We may ask for limited information needed to verify authority and locate relevant records.</p>
     <p>For local data, a parent can use Android's Clear storage/Clear data controls as described above; this also removes the saved age choice and can erase progress and consumables. For provider-held data, we will help identify the appropriate process. Where Unity acts as our processor, requests must be handled through us; where a provider acts independently, its own privacy-request process applies. We cannot promise to erase records that a provider must retain for transactions or legal obligations. The age screen is not a parental-consent system.</p>
   </section>
@@ -133,7 +134,7 @@
   <section id="choices">
     <h2>9. Your choices</h2>
     <ul>
-      <li>Choose whether to watch rewarded ads or make an in-app purchase.</li>
+      <li>Choose whether to watch rewarded ads; users ages 18 and older may also make in-app purchases.</li>
       <li>Open Settings → Privacy Policy to read this page in your browser. The external website and browser may process connection information under their own policies.</li>
       <li>Use Settings → Age group to select a more protective age band.</li>
       <li>Use Settings → Privacy options when available to review Google's consent choices.</li>
